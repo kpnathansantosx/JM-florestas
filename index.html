@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JM Florestal e Ambiental | Soluções Integradas Ltda.</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            forest: {
+              950: '#04120D',
+              900: '#061812',
+              800: '#0A241B',
+              700: '#0F3528',
+              600: '#154D3A',
+            },
+            emeraldVibrant: '#10B981',
+            limeElectric: '#84CC16',
+            cyanVibrant: '#06B6D4',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Customizações sutis de rolagem e efeitos de brilho vibrante */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #061812;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #10B981;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #84CC16;
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 18% 25%, rgba(16, 185, 129, 0.25) 0%, transparent 45%),
+                  radial-gradient(circle at 82% 20%, rgba(6, 182, 212, 0.22) 0%, transparent 45%),
+                  radial-gradient(circle at 50% 85%, rgba(132, 204, 22, 0.16) 0%, transparent 50%);
+    }
+    .grid-pattern {
+      background-image: linear-gradient(to right, rgba(16, 185, 129, 0.07) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .glass-dark {
+      background: rgba(10, 36, 27, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+    }
+
+    /* Destaque da Barra de Menu e do apontamento do mouse */
+    .jm-menu-bar {
+      background: linear-gradient(135deg, rgba(15, 53, 40, 0.95), rgba(10, 36, 27, 0.98));
+      border: 1px solid rgba(132, 204, 22, 0.45);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.2), 0 10px 28px -6px rgba(16, 185, 129, 0.35);
+    }
+
+    .jm-menu-btn {
+      position: relative;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .jm-menu-btn:hover,
+    .jm-menu-btn:focus-visible {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(132, 204, 22, 0.22));
+      color: #ECFDF5;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 6px 18px -4px rgba(132, 204, 22, 0.45), inset 0 0 0 1px rgba(163, 230, 53, 0.55);
+    }
+
+    .jm-menu-btn::after {
+      content: "";
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #10B981, #A3E635, #06B6D4);
+      transform: scaleX(0);
+      transition: transform 0.22s ease;
+    }
+
+    .jm-menu-btn:hover::after,
+    .group:hover .jm-menu-btn::after {
+      transform: scaleX(1);
+    }
+
+    .jm-submenu-panel {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px) scale(0.98);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .jm-dropdown-wrapper:hover .jm-submenu-panel,
+    .jm-dropdown-wrapper:focus-within .jm-submenu-panel {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .jm-submenu-item {
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .jm-submenu-item:hover {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.25), rgba(132, 204, 22, 0.18));
+      color: #D9F99D;
+      transform: translateX(5px);
+      box-shadow: inset 3px 0 0 #A3E635;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Toast de Notificação Customizado (Substitui alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- BARRA DE NAVEGAÇÃO FIXA -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-forest-900/95 backdrop-blur-md border-b border-emerald-500/20 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <!-- Marca / Logo Oficial JM (Árvore + Livro JM inspirado nos documentos) -->
+        <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-lime-400 p-0.5 shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition-transform">
+            <div class="w-full h-full bg-forest-900 rounded-[14px] flex items-center justify-center relative overflow-hidden">
+              <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Árvore estilizada -->
+                <path d="M15 38V18M15 26L9 21M15 22L20 17M15 18L11 12" stroke="#84CC16" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="9" cy="20" r="2.5" fill="#10B981"/>
+                <circle cx="11" cy="11" r="2.8" fill="#84CC16"/>
+                <circle cx="17" cy="9" r="3" fill="#06B6D4"/>
+                <!-- Livro Técnico JM -->
+                <rect x="21" y="13" width="19" height="24" rx="3" fill="#059669" stroke="#A3E635" stroke-width="1.5"/>
+                <path d="M21 17H40" stroke="#F8FAFC" stroke-width="1.8"/>
+                <text x="30.5" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="9">JM</text>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">JM Florestal</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-lime-400/20 text-lime-300 border border-lime-400/30">&amp; Ambiental</span>
+            </div>
+            <p class="text-xs text-emerald-300/90 font-medium">Soluções Integradas Ltda.</p>
+          </div>
+        </a>
+
+        <!-- Barra de Menu Destacada (Desktop) -->
+        <nav aria-label="Menu Principal" class="hidden lg:flex items-center jm-menu-bar rounded-2xl px-2.5 py-1.5 gap-1.5 text-xs xl:text-sm font-bold text-slate-100">
+          <!-- 01 - Serviços (com Submenu) -->
+          <div class="relative jm-dropdown-wrapper group">
+            <a href="#servicos" class="jm-menu-btn px-3.5 py-2 rounded-xl flex items-center gap-1.5 text-lime-200 hover:text-white">
+              <span>01 - Serviços</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-lime-300 transition-transform duration-200 group-hover:rotate-180"></i>
+            </a>
+
+            <!-- Submenu -->
+            <div class="jm-submenu-panel absolute left-0 top-full pt-2 w-56 z-50">
+              <div class="rounded-2xl bg-forest-950/98 border border-lime-400/45 shadow-2xl shadow-emerald-950/80 p-1.5 backdrop-blur-xl">
+                <a href="#servicos" onclick="openCadernoModal('servico1')" class="jm-submenu-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-100">
+                  <span>Serviço 01</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-lime-400"></i>
+                </a>
+                <a href="#servicos" onclick="openCadernoModal('servico2')" class="jm-submenu-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-100">
+                  <span>Serviço 02</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-lime-400"></i>
+                </a>
+                <a href="#servicos" onclick="openCadernoModal('servico3')" class="jm-submenu-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-100">
+                  <span>Serviço 03</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-lime-400"></i>
+                </a>
+                <a href="#servicos" onclick="openCadernoModal('servico4')" class="jm-submenu-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-100">
+                  <span>Serviço 04</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-lime-400"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 - Sobre nós -->
+          <a href="#empresa" class="jm-menu-btn px-3.5 py-2 rounded-xl text-slate-100 hover:text-white">
+            02 - Sobre nós
+          </a>
+
+          <!-- 03 - Provas | Cases -->
+          <a href="#kpis" class="jm-menu-btn px-3.5 py-2 rounded-xl text-slate-100 hover:text-white">
+            03 - Provas | Cases
+          </a>
+
+          <!-- 04 - Contato -->
+          <a href="#contato" class="jm-menu-btn px-3.5 py-2 rounded-xl text-slate-100 hover:text-white">
+            04 - Contato
+          </a>
+        </nav>
+
+        <!-- Ações Rápidas -->
+        <div class="hidden sm:flex items-center gap-3 shrink-0">
+          <button onclick="openSourceCodeModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-forest-800 hover:bg-forest-700 text-cyan-300 border border-cyan-400/30 flex items-center gap-1.5 transition-all" title="Visualizar ou baixar o código HTML completo">
+            <i data-lucide="code-2" class="w-4 h-4"></i>
+            <span>Código HTML</span>
+          </button>
+          <a href="#contato" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-500 via-teal-500 to-lime-400 text-forest-950 hover:brightness-110 shadow-lg shadow-emerald-500/25 transition-all flex items-center gap-1.5">
+            <span>Contato Corporativo</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Botão Mobile -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl bg-forest-800 text-emerald-300 border border-emerald-500/30" aria-label="Abrir Menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-forest-900 border-t border-emerald-500/20 px-4 pt-3 pb-6 space-y-2">
+      <div class="jm-menu-bar rounded-2xl p-2 space-y-1">
+        <a href="#servicos" class="jm-menu-btn block px-3 py-2.5 rounded-xl text-sm font-bold text-lime-200">01 - Serviços</a>
+        <div class="pl-4 space-y-1 border-l-2 border-lime-400/40 ml-3">
+          <a href="#servicos" onclick="openCadernoModal('servico1')" class="jm-submenu-item block px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-200">Serviço 01</a>
+          <a href="#servicos" onclick="openCadernoModal('servico2')" class="jm-submenu-item block px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-200">Serviço 02</a>
+          <a href="#servicos" onclick="openCadernoModal('servico3')" class="jm-submenu-item block px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-200">Serviço 03</a>
+          <a href="#servicos" onclick="openCadernoModal('servico4')" class="jm-submenu-item block px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-200">Serviço 04</a>
+        </div>
+        <a href="#empresa" class="jm-menu-btn block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-100">02 - Sobre nós</a>
+        <a href="#kpis" class="jm-menu-btn block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-100">03 - Provas | Cases</a>
+        <a href="#contato" class="jm-menu-btn block px-3 py-2.5 rounded-xl text-sm font-bold text-slate-100">04 - Contato</a>
+      </div>
+      <div class="pt-3 flex flex-col gap-2">
+        <button onclick="openSourceCodeModal()" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-forest-800 text-cyan-300 border border-cyan-400/30 flex items-center justify-center gap-2">
+          <i data-lucide="code-2" class="w-4 h-4"></i>
+          <span>Ver / Baixar Código HTML</span>
+        </button>
+        <a href="#contato" class="w-full py-2.5 rounded-xl text-xs font-bold text-center bg-gradient-to-r from-emerald-500 to-lime-400 text-forest-950">
+          Falar com a Equipe Técnica
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION (CAPA INSTITUCIONAL) -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="relative bg-forest-900 text-white overflow-hidden hero-glow grid-pattern">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Coluna Principal -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+            <span>APRESENTAÇÃO INSTITUCIONAL • EDIÇÃO DEZEMBRO DE 2026</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+            JM Florestal e Ambiental
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-lime-300 to-cyan-400 mt-1">
+              Soluções Integradas Ltda.
+            </span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-200 font-medium leading-relaxed">
+            Viveiro Clonal, Biotecnologia Florestal, Licenciamento e Consultoria Ambiental
+          </p>
+
+          <!-- Destaque Parceira Estratégica Suzano -->
+          <div class="p-4 sm:p-5 rounded-2xl glass-dark border-l-4 border-l-lime-400 shadow-xl">
+            <div class="flex items-start gap-3.5">
+              <div class="p-2.5 rounded-xl bg-lime-400/20 text-lime-300 shrink-0 mt-0.5">
+                <i data-lucide="award" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider font-bold text-lime-300">Atendimento Estratégico Dedicado</p>
+                <p class="text-base sm:text-lg font-bold text-white mt-0.5">
+                  Parceira Estratégica para a Cadeia Florestal e Industrial da Suzano S.A.
+                </p>
+                <p class="text-xs sm:text-sm text-emerald-200/80 mt-1">
+                  Distrito Industrial • Ribas do Rio Pardo, Mato Grosso do Sul (MS)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slogan Institucional -->
+          <blockquote class="border-l-2 border-cyan-400 pl-4 italic text-cyan-200 text-sm sm:text-base">
+            “Alcançando novos horizontes com ética, transparência, responsabilidade e qualidade.”
+          </blockquote>
+
+          <!-- Botões CTA -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#servicos" class="px-6 py-3.5 rounded-2xl font-bold text-sm bg-gradient-to-r from-emerald-500 via-teal-400 to-lime-400 text-forest-950 hover:scale-[1.02] transition-all shadow-xl shadow-emerald-500/25 flex items-center gap-2">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+              <span>Explorar 5 Serviços &amp; Cadernos Técnicos</span>
+            </a>
+            <a href="#empresa" class="px-6 py-3.5 rounded-2xl font-semibold text-sm bg-forest-800/90 hover:bg-forest-700 text-white border border-emerald-400/30 transition-all flex items-center gap-2">
+              <i data-lucide="building-2" class="w-5 h-5 text-cyan-400"></i>
+              <span>Ficha Institucional</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Painel Executivo / Identidade Visual -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl glass-dark p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+            <div class="absolute -top-16 -right-16 w-44 h-44 bg-cyan-500/20 rounded-full blur-2xl"></div>
+            <div class="absolute -bottom-16 -left-16 w-44 h-44 bg-lime-500/20 rounded-full blur-2xl"></div>
+
+            <!-- Brasão / Logo Grande -->
+            <div class="flex items-center gap-4 pb-6 border-b border-emerald-500/20">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-cyan-500 p-0.5 shrink-0">
+                <div class="w-full h-full bg-forest-950 rounded-[14px] flex items-center justify-center">
+                  <span class="font-display font-extrabold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-lime-300 to-emerald-400">JM</span>
+                </div>
+              </div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">Identidade Corporativa</span>
+                <h2 class="font-display font-bold text-lg text-white leading-snug">JM Florestal e Ambiental</h2>
+                <p class="text-xs text-slate-300">Silvicultura de Precisão &amp; Engenharia Ambiental</p>
+              </div>
+            </div>
+
+            <!-- Metadados da Capa do Documento -->
+            <div class="mt-6 space-y-3.5 text-sm">
+              <div class="p-3.5 rounded-2xl bg-forest-950/70 border border-emerald-500/15 flex items-center justify-between gap-3">
+                <span class="text-slate-400 text-xs uppercase font-semibold">Razão Social</span>
+                <span class="text-white font-semibold text-right text-xs sm:text-sm">JM Florestal e Ambiental Soluções Integradas Ltda.</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-forest-950/70 border border-emerald-500/15 flex items-center justify-between gap-3">
+                <span class="text-slate-400 text-xs uppercase font-semibold">Sede Operacional</span>
+                <span class="text-emerald-300 font-semibold text-right text-xs sm:text-sm">Distrito Industrial • Ribas do Rio Pardo, MS</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-forest-950/70 border border-emerald-500/15 flex items-center justify-between gap-3">
+                <span class="text-slate-400 text-xs uppercase font-semibold">Atendimento Estratégico</span>
+                <span class="text-lime-300 font-bold text-right text-xs sm:text-sm">Suzano S.A.</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-forest-950/70 border border-emerald-500/15 flex items-center justify-between gap-3">
+                <span class="text-slate-400 text-xs uppercase font-semibold">Edição</span>
+                <span class="text-cyan-300 font-semibold text-right text-xs sm:text-sm">Dezembro de 2026</span>
+              </div>
+            </div>
+
+            <!-- Acesso Rápido aos 4 Cadernos Técnicos -->
+            <div class="mt-6 pt-5 border-t border-emerald-500/20">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">Acesso Direto aos Cadernos Técnicos:</p>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="openCadernoModal('servico1')" class="p-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/30 text-left transition-all group">
+                  <span class="block text-[10px] font-bold text-lime-300">CADERNO 01</span>
+                  <span class="text-xs font-semibold text-white group-hover:underline">Mudas Clonais</span>
+                </button>
+                <button onclick="openCadernoModal('servico2')" class="p-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/30 text-left transition-all group">
+                  <span class="block text-[10px] font-bold text-cyan-300">CADERNO 02</span>
+                  <span class="text-xs font-semibold text-white group-hover:underline">Licenciamento</span>
+                </button>
+                <button onclick="openCadernoModal('servico3')" class="p-2.5 rounded-xl bg-lime-500/15 hover:bg-lime-500/30 border border-lime-400/30 text-left transition-all group">
+                  <span class="block text-[10px] font-bold text-lime-300">CADERNO 03</span>
+                  <span class="text-xs font-semibold text-white group-hover:underline">Coaching ESG</span>
+                </button>
+                <button onclick="openCadernoModal('servico4')" class="p-2.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/30 border border-teal-400/30 text-left transition-all group">
+                  <span class="block text-[10px] font-bold text-emerald-300">CADERNO 04</span>
+                  <span class="text-xs font-semibold text-white group-hover:underline">Laboratório</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO 1: A EMPRESA & FICHA INSTITUCIONAL -->
+  <!-- ===================================================================== -->
+  <section id="empresa" class="py-16 sm:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200">
+          01 • Perfil Corporativo
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3">
+          A Empresa
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+          A <strong class="text-slate-900">JM Florestal e Ambiental Soluções Integradas Ltda.</strong> atua no setor florestal e industrial em <strong class="text-emerald-700">Ribas do Rio Pardo (MS)</strong>, com operação dedicada ao atendimento da <strong class="text-emerald-700">Suzano S.A.</strong> Nosso trabalho reúne produção de mudas de eucalipto de alta performance, biotecnologia laboratorial, licenciamento ambiental e consultoria com coaching ambiental para equipes técnicas e operacionais.
+        </p>
+      </div>
+
+      <!-- Tabela / Cards Institucionais Completos -->
+      <div class="mt-10 bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
+        <div class="bg-gradient-to-r from-forest-900 via-forest-800 to-emerald-900 px-6 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-2.5 text-white">
+            <i data-lucide="file-check-2" class="w-5 h-5 text-lime-400"></i>
+            <h3 class="font-display font-bold text-base sm:text-lg">Dados Institucionais e Operacionais</h3>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+            Ribas do Rio Pardo • MS
+          </span>
+        </div>
+
+        <div class="divide-y divide-slate-100">
+          <div class="grid sm:grid-cols-3 p-5 sm:px-8 hover:bg-emerald-50/40 transition-colors">
+            <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
+              <i data-lucide="briefcase" class="w-4 h-4"></i>
+              <span>Razão Social</span>
+            </div>
+            <div class="sm:col-span-2 font-semibold text-slate-900 mt-1 sm:mt-0">
+              JM Florestal e Ambiental Soluções Integradas Ltda.
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 p-5 sm:px-8 hover:bg-emerald-50/40 transition-colors">
+            <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
+              <i data-lucide="sprout" class="w-4 h-4"></i>
+              <span>Área de Atuação</span>
+            </div>
+            <div class="sm:col-span-2 font-medium text-slate-700 mt-1 sm:mt-0">
+              Silvicultura industrial, laboratório de mudas, licenciamento e consultoria ambiental
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 p-5 sm:px-8 hover:bg-emerald-50/40 transition-colors">
+            <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
+              <i data-lucide="handshake" class="w-4 h-4"></i>
+              <span>Cliente Estratégico</span>
+            </div>
+            <div class="sm:col-span-2 font-bold text-emerald-800 mt-1 sm:mt-0 flex items-center gap-2">
+              <span>Suzano S.A.</span>
+              <span class="px-2 py-0.5 text-[11px] rounded-full bg-lime-100 text-lime-800 font-bold">Operação Dedicada</span>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 p-5 sm:px-8 hover:bg-emerald-50/40 transition-colors">
+            <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+              <span>Localização</span>
+            </div>
+            <div class="sm:col-span-2 font-medium text-slate-700 mt-1 sm:mt-0">
+              Distrito Industrial Ribas do Rio Pardo, Mato Grosso do Sul (MS)
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 p-5 sm:px-8 hover:bg-emerald-50/40 transition-colors">
+            <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
+              <i data-lucide="blocks" class="w-4 h-4"></i>
+              <span>Modelo Operacional</span>
+            </div>
+            <div class="sm:col-span-2 font-medium text-slate-700 mt-1 sm:mt-0">
+              Estrutura modular escalável para atendimento a contratos industriais
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- 2. MISSÃO, VISÃO E VALORES -->
+      <!-- =================================================================== -->
+      <div id="missao-valores" class="mt-20 pt-6">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-100 text-cyan-800 border border-cyan-200">
+            02 • Identidade &amp; Princípios
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3">
+            Missão, Visão e Valores
+          </h2>
+        </div>
+
+        <!-- Cards Missão e Visão -->
+        <div class="mt-10 grid md:grid-cols-2 gap-6">
+          <!-- Missão -->
+          <div class="rounded-3xl p-8 bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white shadow-xl shadow-emerald-600/20 relative overflow-hidden">
+            <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center mb-5">
+              <i data-lucide="target" class="w-6 h-6 text-lime-300"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl tracking-tight">Missão</h3>
+            <p class="mt-3 text-emerald-50 leading-relaxed text-sm sm:text-base">
+              Produzir mudas de eucalipto de alta qualidade para a Suzano, executar licenciamento ambiental completo voltado à operação e atuar em consultoria, coaching ambiental e laboratório de desenvolvimento de mudas, assegurando excelência contínua no viveiro.
+            </p>
+          </div>
+
+          <!-- Visão -->
+          <div class="rounded-3xl p-8 bg-gradient-to-br from-forest-900 via-forest-800 to-emerald-950 text-white border border-emerald-500/30 shadow-xl relative overflow-hidden">
+            <div class="w-12 h-12 rounded-2xl bg-lime-400/20 flex items-center justify-center mb-5">
+              <i data-lucide="compass" class="w-6 h-6 text-lime-400"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl tracking-tight text-lime-300">Visão</h3>
+            <p class="mt-3 text-slate-200 leading-relaxed text-sm sm:text-base">
+              Alcançar novos horizontes no setor florestal e ambiental com ética, transparência, responsabilidade e qualidade, consolidando-se como parceira estratégica de referência para o crescimento sustentável da Suzano.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Valores -->
+        <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-display font-bold text-lg text-slate-900">Ética</h4>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Integridade em cada decisão, laudo e contrato.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+            <div class="w-11 h-11 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center mb-4">
+              <i data-lucide="eye" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-display font-bold text-lg text-slate-900">Transparência</h4>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Comunicação clara e dados rastreáveis.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+            <div class="w-11 h-11 rounded-2xl bg-lime-100 text-lime-700 flex items-center justify-center mb-4">
+              <i data-lucide="globe-2" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-display font-bold text-lg text-slate-900">Responsabilidade</h4>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Compromisso com as pessoas, o meio ambiente e a legislação.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-white border border-slate-200/90 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+            <div class="w-11 h-11 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center mb-4">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-display font-bold text-lg text-slate-900">Qualidade</h4>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Rigor técnico do laboratório ao viveiro e ao licenciamento.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO 3: ESTRUTURA E ATUAÇÃO (NÚCLEOS & GOVERNANÇA) -->
+  <!-- ===================================================================== -->
+  <section id="estrutura" class="py-16 sm:py-24 bg-forest-900 text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-lime-400/15 text-lime-300 border border-lime-400/30">
+          03 • Operação Integrada
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-3">
+          Estrutura e Atuação
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+          Sediada em Ribas do Rio Pardo (MS), a JM Florestal e Ambiental integra silvicultura industrial, ciência aplicada e engenharia ambiental em um único fluxo operacional. Nossa atuação acompanha a expansão da cadeia de celulose da Suzano na região leste de Mato Grosso do Sul, entregando mudas padronizadas, segurança jurídica ambiental e equipes preparadas para os desafios do campo e da indústria.
+        </p>
+      </div>
+
+      <!-- 3.1 Núcleos Operacionais -->
+      <div class="mt-12">
+        <h3 class="font-display font-bold text-xl sm:text-2xl text-emerald-300 flex items-center gap-2.5 mb-6">
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-sm">3.1</span>
+          <span>Núcleos Operacionais</span>
+        </h3>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Núcleo 1 -->
+          <div class="p-6 sm:p-7 rounded-3xl glass-dark hover:border-lime-400/50 transition-all">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-lime-400 text-forest-950 flex items-center justify-center shrink-0">
+                <i data-lucide="trees" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-lg text-white">Viveiro Florestal Clonal</h4>
+                <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                  Estufas climatizadas, fertirrigação automatizada, bancadas suspensas livres de contaminação de solo e pátios de rustificação adaptados às condições do Cerrado.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Núcleo 2 -->
+          <div class="p-6 sm:p-7 rounded-3xl glass-dark hover:border-cyan-400/50 transition-all">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 to-emerald-500 text-forest-950 flex items-center justify-center shrink-0">
+                <i data-lucide="microscope" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-lg text-white">Laboratório de Mudas e Biotecnologia</h4>
+                <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                  Análises de substratos, nutrição foliar, água de irrigação e diagnóstico fitossanitário para garantir vigor genético e máxima taxa de sobrevivência.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Núcleo 3 -->
+          <div class="p-6 sm:p-7 rounded-3xl glass-dark hover:border-emerald-400/50 transition-all">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-400 to-cyan-500 text-forest-950 flex items-center justify-center shrink-0">
+                <i data-lucide="file-badge" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-lg text-white">Engenharia e Licenciamento Ambiental</h4>
+                <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                  Equipe técnica formada por engenheiros florestais, engenheiros ambientais, biólogos e especialistas em geoprocessamento dedicados a estudos, licenças e condicionantes.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Núcleo 4 -->
+          <div class="p-6 sm:p-7 rounded-3xl glass-dark hover:border-lime-400/50 transition-all">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-lime-400 to-emerald-500 text-forest-950 flex items-center justify-center shrink-0">
+                <i data-lucide="users" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-lg text-white">Consultoria e Coaching Ambiental</h4>
+                <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                  Desenvolvimento técnico e comportamental de lideranças e equipes operacionais, fortalecendo cultura preventiva e metas ESG.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.2 Padrão de Qualidade, Segurança e Governança -->
+      <div class="mt-14">
+        <h3 class="font-display font-bold text-xl sm:text-2xl text-cyan-300 flex items-center gap-2.5 mb-6">
+          <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-sm">3.2</span>
+          <span>Padrão de Qualidade, Segurança e Governança</span>
+        </h3>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-6 rounded-3xl bg-forest-950/90 border border-emerald-500/25">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4">
+              <i data-lucide="qr-code" class="w-5 h-5"></i>
+            </div>
+            <h4 class="font-display font-bold text-base text-white">Rastreabilidade Digital</h4>
+            <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Identificação completa por lote, cobrindo origem clonal, histórico nutricional, laudo fitossanitário e expedição.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-forest-950/90 border border-lime-500/25">
+            <div class="w-10 h-10 rounded-xl bg-lime-500/20 text-lime-400 flex items-center justify-center mb-4">
+              <i data-lucide="hard-hat" class="w-5 h-5"></i>
+            </div>
+            <h4 class="font-display font-bold text-base text-white">Conformidade e Segurança</h4>
+            <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Operação alinhada às Normas Regulamentadoras (NR-31 e NR-06), uso racional de água com recirculação e gestão rigorosa de resíduos.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-forest-950/90 border border-cyan-500/25">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center mb-4">
+              <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+            </div>
+            <h4 class="font-display font-bold text-base text-white">Desempenho Orientado por Indicadores</h4>
+            <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Relatórios periódicos de qualidade, prazos regulatórios e evolução ambiental integrados ao calendário industrial da Suzano.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-forest-950/90 border border-teal-500/25">
+            <div class="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center mb-4">
+              <i data-lucide="map-pinned" class="w-5 h-5"></i>
+            </div>
+            <h4 class="font-display font-bold text-base text-white">Desenvolvimento Regional</h4>
+            <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Formação e contratação de profissionais locais em Ribas do Rio Pardo e municípios vizinhos, com auditorias internas contínuas de integridade.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO 4: SERVIÇOS & CADERNOS TÉCNICOS INTERATIVOS -->
+  <!-- ===================================================================== -->
+  <section id="servicos" class="py-16 sm:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-3xl">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200">
+            04 • Portfólio Técnico Completo
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3">
+            Frentes Integradas de Atendimento Técnico
+          </h2>
+          <p class="mt-3 text-base text-slate-600">
+            Oferecemos cinco frentes integradas de atendimento técnico para a operação florestal e industrial da Suzano S.A. Clique em <strong class="text-emerald-700">“Ver Caderno Técnico Completo”</strong> nos serviços 01 a 04 para abrir todos os detalhes dos documentos técnicos.
+          </p>
+        </div>
+      </div>
+
+      <!-- Grid dos 5 Serviços -->
+      <div class="mt-12 grid lg:grid-cols-2 gap-7">
+
+        <!-- SERVIÇO 01 -->
+        <div id="servico-01" class="bg-white rounded-3xl p-7 sm:p-8 shadow-lg shadow-slate-200/70 border border-slate-200/90 flex flex-col justify-between hover:border-emerald-400 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-emerald-500 text-white">SERVIÇO 01</span>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Caderno Técnico Disponível</span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">
+              Produção de Mudas Clonais de Eucalipto
+            </h3>
+            <div class="mt-4 space-y-3 text-sm text-slate-600">
+              <p><strong class="text-slate-900">Objeto:</strong> Fornecimento em escala industrial de mudas selecionadas e clonadas, prontas para plantio comercial.</p>
+              <p><strong class="text-slate-900">Escopo técnico:</strong> Manejo de minijardim clonal, estaquia controlada, fertirrigação de precisão, rustificação ao sol e expedição logística protegida.</p>
+              <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-emerald-950">
+                <strong>Resultado para a operação:</strong> Elevação da taxa de pegamento pós-plantio, uniformidade da floresta e maior produtividade de madeira por hectare.
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">5 Etapas Produtivas + KPIs</span>
+            <button onclick="openCadernoModal('servico1')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:brightness-110 shadow-md shadow-emerald-600/20 flex items-center gap-2 transition-all">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              <span>Ver Caderno Técnico Completo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SERVIÇO 02 -->
+        <div id="servico-02" class="bg-white rounded-3xl p-7 sm:p-8 shadow-lg shadow-slate-200/70 border border-slate-200/90 flex flex-col justify-between hover:border-cyan-400 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-cyan-600 text-white">SERVIÇO 02</span>
+              <span class="text-xs font-bold text-cyan-700 bg-cyan-50 px-3 py-1 rounded-full border border-cyan-200">Caderno Técnico Disponível</span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">
+              Licenciamento Ambiental e Regularização Florestal
+            </h3>
+            <div class="mt-4 space-y-3 text-sm text-slate-600">
+              <p><strong class="text-slate-900">Objeto:</strong> Condução técnica e documental de processos de licenciamento para viveiros, operações florestais e áreas de apoio.</p>
+              <p><strong class="text-slate-900">Escopo técnico:</strong> Elaboração de RAS, PCA, PRAD e estudos específicos, protocolos de LP, LI e LO, renovações e gestão preventiva de condicionantes.</p>
+              <div class="p-3.5 rounded-2xl bg-cyan-50 border border-cyan-200/80 text-cyan-950">
+                <strong>Resultado para a operação:</strong> Agilidade regulatória, segurança jurídica e aderência integral às certificações florestais.
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">LP, LI, LO • FSC &amp; CERFLOR</span>
+            <button onclick="openCadernoModal('servico2')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-600 to-blue-600 text-white hover:brightness-110 shadow-md shadow-cyan-600/20 flex items-center gap-2 transition-all">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              <span>Ver Caderno Técnico Completo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SERVIÇO 03 -->
+        <div id="servico-03" class="bg-white rounded-3xl p-7 sm:p-8 shadow-lg shadow-slate-200/70 border border-slate-200/90 flex flex-col justify-between hover:border-lime-400 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-lime-600 text-white">SERVIÇO 03</span>
+              <span class="text-xs font-bold text-lime-800 bg-lime-50 px-3 py-1 rounded-full border border-lime-200">Caderno Técnico Disponível</span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">
+              Consultoria e Coaching Ambiental Corporativo
+            </h3>
+            <div class="mt-4 space-y-3 text-sm text-slate-600">
+              <p><strong class="text-slate-900">Objeto:</strong> Programa prático voltado à capacitação ambiental de gestores, técnicos e equipes de campo.</p>
+              <p><strong class="text-slate-900">Escopo técnico:</strong> Diagnóstico de conformidade, mentoria e coaching ambiental para lideranças, treinamentos de resíduos e recursos hídricos e apoio a auditorias ESG.</p>
+              <div class="p-3.5 rounded-2xl bg-lime-50 border border-lime-200/80 text-lime-950">
+                <strong>Resultado para a operação:</strong> Redução de desvios ambientais em campo e fortalecimento de uma cultura responsável em toda a operação.
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Metodologia em 4 Fases + 6 Temas</span>
+            <button onclick="openCadernoModal('servico3')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-lime-600 to-emerald-600 text-white hover:brightness-110 shadow-md shadow-lime-600/20 flex items-center gap-2 transition-all">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              <span>Ver Caderno Técnico Completo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SERVIÇO 04 -->
+        <div id="servico-04" class="bg-white rounded-3xl p-7 sm:p-8 shadow-lg shadow-slate-200/70 border border-slate-200/90 flex flex-col justify-between hover:border-teal-400 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-teal-600 text-white">SERVIÇO 04</span>
+              <span class="text-xs font-bold text-teal-800 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">Caderno Técnico Disponível</span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">
+              Laboratório de Análise e Desenvolvimento de Mudas
+            </h3>
+            <div class="mt-4 space-y-3 text-sm text-slate-600">
+              <p><strong class="text-slate-900">Objeto:</strong> Controle científico e pesquisa aplicada voltados ao desempenho genético, nutricional e fitossanitário do viveiro.</p>
+              <p><strong class="text-slate-900">Escopo técnico:</strong> Análise de substratos e água, exames fitossanitários preventivos, testes de fertilização de liberação controlada e laudos por lote.</p>
+              <div class="p-3.5 rounded-2xl bg-teal-50 border border-teal-200/80 text-teal-950">
+                <strong>Resultado para a operação:</strong> Redução de perdas no viveiro, uso eficiente de insumos e desenvolvimento de mudas mais resistentes ao estresse hídrico.
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">4 Frentes Analíticas • Índice IQD</span>
+            <button onclick="openCadernoModal('servico4')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-teal-600 to-cyan-600 text-white hover:brightness-110 shadow-md shadow-teal-600/20 flex items-center gap-2 transition-all">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+              <span>Ver Caderno Técnico Completo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SERVIÇO 05 (Ocupa largura completa para fechamento harmônico) -->
+        <div class="lg:col-span-2 bg-gradient-to-r from-forest-900 via-forest-800 to-emerald-950 text-white rounded-3xl p-7 sm:p-8 shadow-xl border border-emerald-500/30">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-4xl">
+              <div class="flex items-center gap-3">
+                <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-lime-400 text-forest-950">SERVIÇO 05</span>
+                <span class="text-xs font-semibold text-emerald-300">Conservação da Biodiversidade &amp; Restauração</span>
+              </div>
+              <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white">
+                Monitoramento Ambiental e Recuperação de Áreas
+              </h3>
+              <div class="grid md:grid-cols-3 gap-4 pt-2 text-sm">
+                <div class="p-4 rounded-2xl bg-forest-950/60 border border-emerald-500/20">
+                  <span class="block text-xs font-bold uppercase text-lime-300 mb-1">Objeto</span>
+                  <p class="text-slate-200">Preservação da biodiversidade e restauração de Áreas de Preservação Permanente (APPs) e Reservas Legais.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-forest-950/60 border border-emerald-500/20">
+                  <span class="block text-xs font-bold uppercase text-cyan-300 mb-1">Escopo Técnico</span>
+                  <p class="text-slate-200">Mapeamento por drones e geoprocessamento, plantio de espécies nativas do Cerrado, controle de invasoras e relatórios semestrais de evolução.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-forest-950/60 border border-emerald-500/20">
+                  <span class="block text-xs font-bold uppercase text-emerald-300 mb-1">Resultado para a Operação</span>
+                  <p class="text-slate-200">Proteção de nascentes e cumprimento das metas corporativas de conservação ambiental.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TABELA DE INDICADORES DE DESEMPENHO POR SERVIÇO (PÁGINA 4 INICIAL) -->
+      <!-- =================================================================== -->
+      <div id="kpis" class="mt-20 pt-4">
+        <div class="max-w-3xl">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-100 text-cyan-800 border border-cyan-200">
+            05 • Governança &amp; Resultados
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-3">
+            Indicadores de Desempenho por Serviço
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600">
+            Matriz consolidada de monitoramento operacional e metas integradas ao calendário industrial da Suzano S.A.
+          </p>
+        </div>
+
+        <div class="mt-8 bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-forest-900 text-white text-xs uppercase tracking-wider">
+                  <th class="py-4 px-6 font-bold">Nº</th>
+                  <th class="py-4 px-6 font-bold">Serviço</th>
+                  <th class="py-4 px-6 font-bold">Foco Operacional</th>
+                  <th class="py-4 px-6 font-bold">KPI Principal</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+                <tr class="hover:bg-emerald-50/50 transition-colors">
+                  <td class="py-4 px-6 font-extrabold text-emerald-600">01</td>
+                  <td class="py-4 px-6 font-bold text-slate-900">Mudas Clonais de Eucalipto</td>
+                  <td class="py-4 px-6 text-slate-600">Viveiro clonal e expedição</td>
+                  <td class="py-4 px-6">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                      Sobrevivência pós-plantio (%)
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-cyan-50/50 transition-colors">
+                  <td class="py-4 px-6 font-extrabold text-cyan-600">02</td>
+                  <td class="py-4 px-6 font-bold text-slate-900">Licenciamento Ambiental</td>
+                  <td class="py-4 px-6 text-slate-600">LP, LI, LO e condicionantes</td>
+                  <td class="py-4 px-6">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-100 text-cyan-800">
+                      Aprovação dentro do prazo
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-lime-50/50 transition-colors">
+                  <td class="py-4 px-6 font-extrabold text-lime-600">03</td>
+                  <td class="py-4 px-6 font-bold text-slate-900">Consultoria e Coaching</td>
+                  <td class="py-4 px-6 text-slate-600">Capacitação e cultura ESG</td>
+                  <td class="py-4 px-6">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-lime-100 text-lime-800">
+                      Equipes capacitadas / desvios
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-teal-50/50 transition-colors">
+                  <td class="py-4 px-6 font-extrabold text-teal-600">04</td>
+                  <td class="py-4 px-6 font-bold text-slate-900">Laboratório de Mudas</td>
+                  <td class="py-4 px-6 text-slate-600">Fitossanidade e nutrição</td>
+                  <td class="py-4 px-6">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800">
+                      Índice de vigor e pureza
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-emerald-50/50 transition-colors">
+                  <td class="py-4 px-6 font-extrabold text-emerald-700">05</td>
+                  <td class="py-4 px-6 font-bold text-slate-900">Monitoramento e Recuperação</td>
+                  <td class="py-4 px-6 text-slate-600">APPs e Reserva Legal</td>
+                  <td class="py-4 px-6">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">
+                      Área restaurada (ha)
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO 5: CONTATO CORPORATIVO & SOLICITAÇÃO DE SLA -->
+  <!-- ===================================================================== -->
+  <section id="contato" class="py-16 sm:py-24 bg-forest-950 text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Informações Oficiais de Contato -->
+        <div class="lg:col-span-6 space-y-6">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+            06 • Atendimento Estratégico
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+            Contato Corporativo
+          </h2>
+          <p class="text-slate-300 text-base leading-relaxed">
+            Estamos prontos para apoiar o crescimento florestal e industrial da <strong class="text-lime-300">Suzano S.A.</strong> em Ribas do Rio Pardo (MS) com rigor técnico, proximidade operacional e compromisso permanente com a qualidade. Nossa equipe técnica está à disposição para detalhar escopos, cronogramas operacionais, SLAs de atendimento e propostas sob medida.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="p-5 rounded-2xl glass-dark flex items-start gap-4">
+              <div class="p-3 rounded-xl bg-emerald-500/20 text-emerald-400 shrink-0">
+                <i data-lucide="building" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase font-bold text-slate-400">Empresa</p>
+                <p class="font-bold text-white text-base">JM Florestal e Ambiental Soluções Integradas Ltda.</p>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl glass-dark flex items-start gap-4">
+              <div class="p-3 rounded-xl bg-lime-500/20 text-lime-400 shrink-0">
+                <i data-lucide="map-pin" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase font-bold text-slate-400">Endereço Operacional</p>
+                <p class="font-semibold text-white text-base">Distrito Industrial - Ribas do Rio Pardo, Mato Grosso do Sul (MS)</p>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl glass-dark flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-4">
+                <div class="p-3 rounded-xl bg-cyan-500/20 text-cyan-400 shrink-0">
+                  <i data-lucide="mail" class="w-6 h-6"></i>
+                </div>
+                <div>
+                  <p class="text-xs uppercase font-bold text-slate-400">E-mail Corporativo</p>
+                  <p id="corporate-email" class="font-bold text-cyan-300 text-sm sm:text-base break-all">contato@jmflorestalambiental.com.br</p>
+                </div>
+              </div>
+              <button onclick="copyEmail()" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 flex items-center justify-center gap-1.5 shrink-0 transition-all">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span>Copiar E-mail</span>
+              </button>
+            </div>
+
+            <div class="p-5 rounded-2xl glass-dark flex items-start gap-4">
+              <div class="p-3 rounded-xl bg-teal-500/20 text-teal-400 shrink-0">
+                <i data-lucide="globe" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase font-bold text-slate-400">Portal Institucional</p>
+                <p class="font-semibold text-emerald-300 text-base">www.jmflorestalambiental.com.br</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulário de Solicitação de Escopo / SLA -->
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl bg-white text-slate-900 p-7 sm:p-9 shadow-2xl">
+            <h3 class="font-display font-extrabold text-2xl text-slate-900">
+              Solicitar Detalhamento Técnico / SLA
+            </h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Selecione a frente de atendimento desejada para a operação em Ribas do Rio Pardo (MS).
+            </p>
+
+            <form id="contact-form" class="mt-6 space-y-4" onsubmit="handleContactSubmit(event)">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nome Completo *</label>
+                  <input type="text" required placeholder="Ex: Eng. Carlos Silva" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Empresa / Unidade *</label>
+                  <input type="text" required value="Suzano S.A. - Ribas do Rio Pardo" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">E-mail Corporativo *</label>
+                  <input type="email" required placeholder="nome@empresa.com.br" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Frente de Serviço *</label>
+                  <select class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20">
+                    <option>01 - Produção de Mudas Clonais de Eucalipto</option>
+                    <option>02 - Licenciamento Ambiental e Regularização Florestal</option>
+                    <option>03 - Consultoria e Coaching Ambiental Corporativo</option>
+                    <option>04 - Laboratório de Análise e Desenvolvimento de Mudas</option>
+                    <option>05 - Monitoramento Ambiental e Recuperação de Áreas</option>
+                    <option>Atendimento Integrado (Todas as Frentes)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Mensagem / Demanda Operacional *</label>
+                <textarea rows="4" required placeholder="Descreva cronograma, volume de mudas, condicionantes ou demanda técnica..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-2xl font-bold text-sm bg-gradient-to-r from-emerald-600 via-teal-600 to-lime-500 text-white hover:brightness-110 shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition-all">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Enviar Solicitação à Equipe Técnica JM</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- RODAPÉ -->
+  <!-- ===================================================================== -->
+  <footer class="bg-forest-950 border-t border-emerald-500/20 text-slate-400 py-8 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 text-white font-semibold">
+        <span class="px-2 py-0.5 rounded-md bg-emerald-500 text-forest-950 font-extrabold text-xs">JM</span>
+        <span>JM Florestal e Ambiental Soluções Integradas Ltda.</span>
+      </div>
+      <p class="text-center sm:text-right">
+        Distrito Industrial • Ribas do Rio Pardo, MS • Edição Dezembro de 2026
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL INTERATIVO DOS CADERNOS TÉCNICOS (SERVIÇOS 01 A 04) -->
+  <!-- ===================================================================== -->
+  <div id="caderno-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest-950/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-emerald-500/30 overflow-hidden">
+      <!-- Cabeçalho do Modal -->
+      <div id="modal-header" class="bg-gradient-to-r from-forest-900 via-forest-800 to-emerald-900 px-6 py-5 text-white flex items-center justify-between shrink-0">
+        <div>
+          <span id="modal-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-lime-400 text-forest-950">CADERNO TÉCNICO</span>
+          <h3 id="modal-title" class="font-display font-extrabold text-lg sm:text-2xl mt-1">Título do Serviço</h3>
+        </div>
+        <button onclick="closeCadernoModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors" aria-label="Fechar">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Abas de Navegação Rápida entre os 4 Cadernos -->
+      <div class="bg-slate-100 px-6 py-2.5 border-b border-slate-200 flex items-center gap-2 overflow-x-auto shrink-0">
+        <button onclick="openCadernoModal('servico1')" id="tab-servico1" class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all">01. Mudas Clonais</button>
+        <button onclick="openCadernoModal('servico2')" id="tab-servico2" class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all">02. Licenciamento</button>
+        <button onclick="openCadernoModal('servico3')" id="tab-servico3" class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all">03. Coaching ESG</button>
+        <button onclick="openCadernoModal('servico4')" id="tab-servico4" class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all">04. Laboratório</button>
+      </div>
+
+      <!-- Conteúdo Dinâmico do Caderno -->
+      <div id="modal-body" class="p-6 sm:p-8 overflow-y-auto space-y-6 text-slate-700 text-sm leading-relaxed">
+        <!-- Preenchido via JavaScript com todo o conteúdo fiel dos PDFs -->
+      </div>
+
+      <!-- Rodapé do Modal -->
+      <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <span class="text-xs text-slate-500 font-medium">JM Florestal e Ambiental • Atendimento Estratégico Suzano S.A.</span>
+        <div class="flex items-center gap-2">
+          <a href="#contato" onclick="closeCadernoModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">
+            Solicitar Proposta / SLA
+          </a>
+          <button onclick="closeCadernoModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 transition-colors">
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PARA VISUALIZAR / COPIAR O CÓDIGO-FONTE HTML -->
+  <!-- ===================================================================== -->
+  <div id="source-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-forest-950/85 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-forest-900 text-white rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-cyan-500/30 overflow-hidden">
+      <div class="px-6 py-4 bg-forest-950 border-b border-emerald-500/20 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="file-code-2" class="w-5 h-5 text-cyan-400"></i>
+          <h3 class="font-display font-bold text-base sm:text-lg">Código-Fonte HTML Completo (index.html)</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="copyFullHtml()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-500 to-lime-400 text-forest-950 hover:brightness-110 flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copiar Tudo</span>
+          </button>
+          <button onclick="closeSourceCodeModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div class="p-4 sm:p-6 overflow-y-auto flex-1 bg-forest-950/90">
+        <textarea id="html-source-textarea" readonly class="w-full h-[55vh] bg-forest-900 text-emerald-300 font-mono text-xs p-4 rounded-2xl border border-emerald-500/20 focus:outline-none"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: DADOS COMPLETOS DOS 4 CADERNOS TÉCNICOS & INTERATIVIDADE -->
+  <!-- ===================================================================== -->
+  <script>
+    // Banco de dados fiel aos 4 PDFs de Caderno Técnico
+    const cadernosData = {
+      servico1: {
+        badge: 'CADERNO TÉCNICO DE SERVIÇOS • SERVIÇO 01',
+        title: 'Produção de Mudas Clonais de Eucalipto',
+        subtitle: 'Silvicultura de precisão, viveiro automatizado e fornecimento em escala industrial para a Suzano S.A.',
+        html: `
+          <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-slate-800 space-y-2.5">
+            <h4 class="font-display font-bold text-base text-emerald-900">1. Visão Geral do Serviço</h4>
+            <p>A produção de mudas clonais de eucalipto é o ponto de partida da produtividade industrial de celulose. Em um polo de alta escala como Ribas do Rio Pardo (MS), qualquer ganho de vigor inicial, sanidade radicular ou uniformidade genética se multiplica ao longo de todo o ciclo florestal, elevando o rendimento de madeira por hectare e reduzindo custos de replantio e manutenção silvicultural.</p>
+            <p>A JM Florestal e Ambiental opera um viveiro florestal estruturado em bancadas suspensas, estufas climatizadas e sistemas automatizados de fertirrigação, projetado para entregar mudas padronizadas, rustificadas e prontas para suportar as condições de solo arenoso, temperatura elevada e déficit hídrico sazonal típicas do Cerrado sul-mato-grossense.</p>
+            <p>Cada lote expedido sai acompanhado de identificação digital completa (rastreabilidade por clone, data de estaquia, histórico nutricional e laudo fitossanitário), assegurando previsibilidade absoluta para o calendário de plantio mecanizado e semimecanizado da Suzano S.A.</p>
+          </div>
+
+          <div class="space-y-4">
+            <h4 class="font-display font-bold text-base text-slate-900">2. Etapas Completas do Processo Produtivo</h4>
+            
+            <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+              <h5 class="font-bold text-emerald-800">2.1 Manejo do Minijardim Clonal</h5>
+              <p class="mt-1">O processo inicia no minijardim clonal, instalado em ambiente protegido com controle rigoroso de irrigação, fertilização mineral balanceada e luminosidade. As minicepas de clones comerciais de alto rendimento são conduzidas em canaletões elevados ou vasos com substrato inerte, evitando qualquer contato com o solo natural e impedindo a contaminação por patógenos radiculares.</p>
+              <ul class="mt-2 space-y-1 list-disc pl-5 text-slate-600">
+                <li><strong>Coleta Seletiva de Miniestacas:</strong> Realizada nos horários mais frescos da manhã para evitar desidratação, priorizando brotações jovens, vigorosas e com tamanho padronizado.</li>
+                <li><strong>Nutrição de Precisão:</strong> Monitoramento contínuo da condutividade elétrica (CE) e do pH da solução nutritiva para manter equilíbrio entre nitrogênio, fósforo, potássio e micronutrientes.</li>
+                <li><strong>Renovação Programada:</strong> Substituição periódica de minicepas com queda de produtividade, preservando alta taxa de enraizamento ao longo de todo o ano.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+              <h5 class="font-bold text-emerald-800">2.2 Preparo de Substrato, Tubetes e Estaquia</h5>
+              <p class="mt-1">Os recipientes (tubetes de polipropileno reciclável com ranhuras internas antivolutas) passam por lavagem e desinfecção térmica ou química validada antes de cada ciclo. O substrato utilizado é formulado com matérias-primas de elevada porosidade, aeração e capacidade de retenção de água, garantindo raízes ativas e bem distribuídas.</p>
+              <ul class="mt-2 space-y-1 list-disc pl-5 text-slate-600">
+                <li><strong>Adubação de Base e Liberação Controlada:</strong> Incorporação homogênea de fertilizantes de liberação lenta, ajustados às exigências iniciais de cada clone.</li>
+                <li><strong>Estaquia Padronizada:</strong> Inserção centralizada das miniestacas em profundidade uniforme, reduzindo tortuosidade de colo e favorecendo enraizamento rápido.</li>
+                <li><strong>Segregação por Clone:</strong> Bandejas identificadas por código de barras e cor para eliminar qualquer risco de mistura varietal.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+              <h5 class="font-bold text-emerald-800">2.3 Casa de Vegetação (Enraizamento)</h5>
+              <p class="mt-1">As bandejas seguem para casas de vegetação climatizadas com controle automatizado de umidade relativa (nebulização fina), temperatura e radiação solar. Essa fase crítica define a emissão de raízes adventícias e a formação de um torrão firme.</p>
+              <ul class="mt-2 space-y-1 list-disc pl-5 text-slate-600">
+                <li><strong>Umidade e Temperatura Controladas:</strong> Acionamento inteligente por sensores que mantêm o microclima ideal, prevenindo tanto o ressecamento foliar quanto o excesso de água favorável a fungos.</li>
+                <li><strong>Rondinhas Fitossanitárias Diárias:</strong> Inspeção visual técnica para remoção imediata de folhas senescentes ou estacas sintomáticas.</li>
+                <li><strong>Desinfecção Preventiva:</strong> Controle de acesso com pedilúvio e higienização constante de bancadas, pisos e ferramentas.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+              <h5 class="font-bold text-emerald-800">2.4 Aclimatação, Crescimento e Rustificação</h5>
+              <p class="mt-1">Após o enraizamento, as mudas passam por uma transição gradual para casa de sombra e, posteriormente, para pátios a pleno sol (rustificação). Nessa etapa, o fornecimento de água e nitrogênio é ajustado estrategicamente para estimular a lignificação do caule, o espessamento do diâmetro de colo e o fortalecimento do sistema radicular.</p>
+              <ul class="mt-2 space-y-1 list-disc pl-5 text-slate-600">
+                <li><strong>Espaçamento Inteligente (Raleio):</strong> Ampliação do espaçamento entre tubetes para melhorar a penetração de luz e circulação de ar, produzindo mudas mais robustas e menos estioladas.</li>
+                <li><strong>Equilíbrio Hídrico Controlado:</strong> Estímulo controlado que prepara a planta para enfrentar veranicos após o plantio definitivo em campo.</li>
+                <li><strong>Prontidão para Campo:</strong> Equilíbrio adequado entre parte aérea e massa radicular, garantindo estabilidade no transporte e no plantio mecanizado.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+              <h5 class="font-bold text-emerald-800">2.5 Seleção Final, Embalagem e Expedição Logística</h5>
+              <p class="mt-1">Antes da expedição, cada lote passa por triagem rigorosa individual. Apenas mudas que atingem integralmente os parâmetros biométricos e fitossanitários acordados são liberadas para embarque.</p>
+              <ul class="mt-2 space-y-1 list-disc pl-5 text-slate-600">
+                <li><strong>Padrão Biométrico:</strong> Avaliação de altura ideal, diâmetro de colo firme, ausência de bifurcações, torrão totalmente agregado e raiz pivotante sem enovelamento.</li>
+                <li><strong>Carregamento Protegido:</strong> Acondicionamento em caixas ou racks específicos para transporte rodoviário com controle de ventilação e proteção contra vento excessivo.</li>
+                <li><strong>Sincronização com o Plantio:</strong> Janelas de entrega programadas conforme a umidade do solo nas fazendas florestais e o ritmo das frentes de silvicultura da Suzano.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200">
+            <h4 class="font-display font-bold text-base text-slate-900">3. Sustentabilidade, Água e Segurança no Viveiro</h4>
+            <p class="mt-1.5">Sistemas de drenagem permitem captar e reutilizar parte da água de irrigação e da chuva, reduzindo a captação em mananciais. Os resíduos plásticos e substratos descartados passam por triagem e destinação ambientalmente adequada. Toda a equipe atua com treinamentos contínuos em <strong>NR-31</strong> e <strong>NR-06</strong>, garantindo ergonomia nas mesas de estaquia e seleção e ambiente seguro em toda a área produtiva.</p>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-base text-slate-900 mb-3">4. Indicadores de Qualidade e Benefícios para a Suzano</h4>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-forest-900 text-white">
+                  <tr>
+                    <th class="p-3">Indicador (KPI)</th>
+                    <th class="p-3">Objetivo Operacional</th>
+                    <th class="p-3">Impacto Direto na Floresta</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="p-3 font-bold">Taxa de Sobrevivência</td><td class="p-3">Maximizar pegamento nos primeiros 30 dias pós-plantio</td><td class="p-3">Redução drástica de custos com replantio</td></tr>
+                  <tr><td class="p-3 font-bold">Uniformidade do Lote</td><td class="p-3">Padronização de altura, colo e sanidade clonal</td><td class="p-3">Crescimento homogêneo e colheita mais eficiente</td></tr>
+                  <tr><td class="p-3 font-bold">Pureza Clonal</td><td class="p-3">Segregação total por código e lote digital</td><td class="p-3">Garantia de produtividade esperada por clone</td></tr>
+                  <tr><td class="p-3 font-bold">Qualidade Radicular</td><td class="p-3">Torrão firme e livre de enovelamento</td><td class="p-3">Maior resistência à seca e ventos fortes</td></tr>
+                  <tr><td class="p-3 font-bold">Pontualidade de Entrega</td><td class="p-3">Sincronização com o calendário de plantio</td><td class="p-3">Eliminação de ociosidade nas frentes de campo</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+
+      servico2: {
+        badge: 'CADERNO TÉCNICO DE SERVIÇOS • SERVIÇO 02',
+        title: 'Licenciamento Ambiental e Regularização Florestal',
+        subtitle: 'Segurança jurídica, estudos técnicos multidisciplinares e gestão completa de condicionantes para a Suzano S.A.',
+        html: `
+          <div class="p-5 rounded-2xl bg-cyan-50 border border-cyan-200 text-slate-800 space-y-2.5">
+            <h4 class="font-display font-bold text-base text-cyan-900">1. Visão Geral do Serviço</h4>
+            <p>Em operações industriais e florestais de grande porte, a conformidade ambiental não é apenas uma obrigação legal — é condição essencial para a continuidade operacional, a atração de investimentos, a manutenção de certificações internacionais e a licença social para operar.</p>
+            <p>A JM Florestal e Ambiental oferece assessoria completa em licenciamento ambiental e regularização florestal em Mato Grosso do Sul, conduzindo desde a concepção técnica dos estudos até o protocolo, o acompanhamento junto aos órgãos ambientais (como <strong>IMASUL, IBAMA e secretarias municipais</strong>) e a gestão contínua de condicionantes após a emissão da licença.</p>
+            <p>Nossa equipe multidisciplinar reúne engenheiros florestais, engenheiros ambientais, biólogos, geólogos e especialistas em geoprocessamento com domínio da legislação federal e estadual aplicável à cadeia produtiva de celulose.</p>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="font-display font-bold text-base text-slate-900">2. Fases do Licenciamento Ambiental Atendidas</h4>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+                <span class="px-2 py-0.5 text-[11px] font-bold bg-cyan-100 text-cyan-800 rounded">2.1 LP</span>
+                <h5 class="font-bold text-slate-900 mt-1.5">Licença Prévia (LP)</h5>
+                <p class="text-xs text-slate-600 mt-1">Atuação na fase preliminar de planejamento do empreendimento, viveiro, pátio logístico ou frente florestal, atestando a viabilidade ambiental da localização e da concepção proposta.</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+                <span class="px-2 py-0.5 text-[11px] font-bold bg-cyan-100 text-cyan-800 rounded">2.2 LI</span>
+                <h5 class="font-bold text-slate-900 mt-1.5">Licença de Instalação (LI)</h5>
+                <p class="text-xs text-slate-600 mt-1">Elaboração dos planos e programas executivos exigidos para autorizar o início da implantação ou ampliação das estruturas, drenagem, manejo de solo e recursos hídricos.</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+                <span class="px-2 py-0.5 text-[11px] font-bold bg-cyan-100 text-cyan-800 rounded">2.3 LO</span>
+                <h5 class="font-bold text-slate-900 mt-1.5">Licença de Operação (LO)</h5>
+                <p class="text-xs text-slate-600 mt-1">Vistoria técnica de conformidade e gerenciamento de renovação de LO com antecedência mínima legal de <strong>120 dias</strong>, prevenindo qualquer hiato de regularidade.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+            <h4 class="font-display font-bold text-base text-slate-900 mb-2">3. Estudos Técnicos e Regularização Florestal</h4>
+            <ul class="space-y-1.5 list-disc pl-5 text-slate-700">
+              <li><strong>RAS e RCA (Relatório Ambiental Simplificado / Relatório de Controle Ambiental):</strong> Caracterização detalhada da área de influência, diagnóstico ambiental e proposição de medidas mitigadoras e compensatórias.</li>
+              <li><strong>PCA (Plano de Controle Ambiental):</strong> Programas executivos para gestão de efluentes líquidos, emissões atmosféricas, ruídos, resíduos sólidos e conservação de solos.</li>
+              <li><strong>EIA / RIMA (quando aplicável):</strong> Coordenação técnica de estudos de impacto ambiental abrangentes para empreendimentos de grande porte ou maior potencial poluidor.</li>
+              <li><strong>PRAD (Plano de Recuperação de Áreas Degradadas):</strong> Diagnóstico de passivos, seleção de espécies nativas do Cerrado, cronograma de plantio e monitoramento semestral de evolução.</li>
+              <li><strong>CAR, APPs e Reserva Legal:</strong> Elaboração, retificação e acompanhamento do Cadastro Ambiental Rural, mapeamento de Áreas de Preservação Permanente e regularização de Reserva Legal.</li>
+              <li><strong>Outorga de Recursos Hídricos:</strong> Estudos hidrológicos e processos de solicitação ou renovação de outorga para captação superficial e subterrânea voltada a viveiros e operações.</li>
+              <li><strong>Autorizações de Supressão ou Manejo:</strong> Inventários florestais, levantamento de fauna e protocolos técnicos estritamente amparados pela legislação vigente.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200">
+            <h4 class="font-display font-bold text-base text-slate-900 mb-2">4. Gestão de Condicionantes e Prevenção de Riscos</h4>
+            <ul class="space-y-1.5 list-disc pl-5 text-slate-700">
+              <li><strong>Calendário Preventivo de Prazos:</strong> Alertas automatizados com <strong>90, 60 e 30 dias</strong> de antecedência para relatórios, análises laboratoriais, renovações e comprovações documentais.</li>
+              <li><strong>Dossiês Auditáveis:</strong> Organização estruturada de protocolos, ARTs, laudos, mapas georreferenciados e comprovantes prontos para fiscalizações ou auditorias.</li>
+              <li><strong>Atendimento a Certificações:</strong> Alinhamento técnico das evidências documentais às exigências de certificações florestais reconhecidas internacionalmente (como <strong>FSC</strong> e <strong>CERFLOR</strong>).</li>
+              <li><strong>Interlocução Técnica Qualificada:</strong> Acompanhamento de vistorias de campo junto aos fiscais ambientais e resposta célere a ofícios e complementações técnicas.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-base text-slate-900 mb-3">5. Matriz de Entregas e Benefícios para a Suzano</h4>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-forest-900 text-white">
+                  <tr>
+                    <th class="p-3">Frente de Atuação</th>
+                    <th class="p-3">Entregas Técnicas</th>
+                    <th class="p-3">Benefício Estratégico</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="p-3 font-bold">Licenciamento (LP/LI/LO)</td><td class="p-3">Estudos, protocolos, ARTs e acompanhamento</td><td class="p-3">Agilidade e segurança jurídica nas aprovações</td></tr>
+                  <tr><td class="p-3 font-bold">Gestão de Condicionantes</td><td class="p-3">Matriz digital de prazos e relatórios periódicos</td><td class="p-3">Eliminação do risco de multas e embargos</td></tr>
+                  <tr><td class="p-3 font-bold">Regularização Florestal</td><td class="p-3">CAR, APPs, Reserva Legal e geoprocessamento</td><td class="p-3">Conformidade plena das áreas florestais</td></tr>
+                  <tr><td class="p-3 font-bold">Outorgas Hídricas</td><td class="p-3">Estudos de vazão e processos junto aos órgãos</td><td class="p-3">Garantia legal de uso da água na operação</td></tr>
+                  <tr><td class="p-3 font-bold">Suporte a Auditorias</td><td class="p-3">Dossiês organizados e evidências rastreáveis</td><td class="p-3">Facilidade na manutenção de certificações</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+
+      servico3: {
+        badge: 'CADERNO TÉCNICO DE SERVIÇOS • SERVIÇO 03',
+        title: 'Consultoria e Coaching Ambiental Corporativo',
+        subtitle: 'Desenvolvimento de lideranças, capacitação técnica e consolidação de cultura ESG nas operações florestais e industriais.',
+        html: `
+          <div class="p-5 rounded-2xl bg-lime-50 border border-lime-200 text-slate-800 space-y-2.5">
+            <h4 class="font-display font-bold text-base text-lime-900">1. Visão Geral do Serviço</h4>
+            <p>Tecnologia e licenças ambientais só produzem resultados consistentes quando as pessoas envolvidas na rotina operacional compreendem o impacto de cada decisão. Por isso, a JM Florestal e Ambiental une consultoria técnica de conformidade ao coaching ambiental corporativo, transformando normas e metas de sustentabilidade em hábitos diários no viveiro, no campo e na indústria.</p>
+            <p>Atuamos lado a lado com gestores, encarregados, técnicos e equipes operacionais, diagnosticando barreiras comportamentais, treinando procedimentos práticos e acompanhando indicadores reais de redução de desvios ambientais.</p>
+            <p>Essa abordagem fortalece o engajamento das equipes próprias e terceirizadas da Suzano S.A., apoiando metas corporativas de segurança, meio ambiente, governança (ESG) e relacionamento positivo com as comunidades do Mato Grosso do Sul.</p>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="font-display font-bold text-base text-slate-900">2. Metodologia de Consultoria e Coaching em Quatro Fases</h4>
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+                <span class="px-2 py-0.5 text-[11px] font-bold bg-lime-100 text-lime-800 rounded">FASE 1</span>
+                <h5 class="font-bold text-slate-900 mt-1.5">Diagnóstico Ambiental e Cultural</h5>
+                <p class="text-xs text-slate-600 mt-1">Visitas técnicas em campo, entrevistas confidenciais com lideranças e análise de registros de desvios, não conformidades e auditorias anteriores para identificar lacunas técnicas e culturais.</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+                <span class="px-2 py-0.5 text-[11px] font-bold bg-lime-100 text-lime-800 rounded">FASE 2</span>
+                <h5 class="font-bold text-slate-900 mt-1.5">Plano de Ação e Trilhas de Capacitação</h5>
+                <p class="text-xs text-slate-600 mt-1">Cronograma customizado com metas claras, prioridades de risco e conteúdos adaptados: abordagens executivas para gestores, técnicas para supervisores e práticas/visuais para equipes de viveiro e campo.</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+                <span class="px-2 py-0.5 text-[11px] font-bold bg-lime-100 text-lime-800 rounded">FASE 3</span>
+                <h5 class="font-bold text-slate-900 mt-1.5">Coaching Ambiental e Treinamentos Práticos</h5>
+                <p class="text-xs text-slate-600 mt-1">Mentoria e coaching individual ou em grupos para líderes operacionais, além de oficinas práticas no ambiente de trabalho (Diálogos Ambientais, simulações de contenção de vazamentos e segregação de resíduos).</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+                <span class="px-2 py-0.5 text-[11px] font-bold bg-lime-100 text-lime-800 rounded">FASE 4</span>
+                <h5 class="font-bold text-slate-900 mt-1.5">Acompanhamento e Auditoria de Resultados</h5>
+                <p class="text-xs text-slate-600 mt-1">Monitoramento contínuo da aplicação prática por meio de indicadores de campo, checklists comportamentais e reuniões de feedback com a gestão contratante.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+            <h4 class="font-display font-bold text-base text-slate-900 mb-2">3. Principais Temas Abordados nos Programas</h4>
+            <ul class="space-y-1.5 list-disc pl-5 text-slate-700">
+              <li><strong>Gestão de Resíduos Sólidos e Logística Reversa:</strong> Segregação correta na fonte, armazenamento temporário seguro, destinação de embalagens de insumos e redução de desperdícios no viveiro.</li>
+              <li><strong>Uso Racional da Água e Proteção de Nascentes:</strong> Prevenção de desperdícios na irrigação, preservação de faixas de APP e condutas responsáveis próximas a cursos d'água.</li>
+              <li><strong>Prevenção e Combate Inicial a Incêndios Florestais:</strong> Conscientização de riscos na época seca do Cerrado, protocolos de comunicação rápida e proteção da fauna local.</li>
+              <li><strong>Conservação da Biodiversidade Regional:</strong> Respeito à fauna silvestre, manejo adequado de estradas internas e valorização da vegetação nativa.</li>
+              <li><strong>Liderança Ambiental e Cultura ESG:</strong> Como transformar indicadores ambientais em pauta natural das reuniões diárias de produção e segurança.</li>
+              <li><strong>Preparação para Auditorias Internas e Externas:</strong> Simulados práticos de campo para que cada colaborador saiba explicar e executar corretamente os procedimentos ambientais da sua área.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-base text-slate-900 mb-3">4. Entregas e Impacto Organizacional</h4>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-forest-900 text-white">
+                  <tr>
+                    <th class="p-3">Componente</th>
+                    <th class="p-3">Formato de Entrega</th>
+                    <th class="p-3">Indicador de Sucesso</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="p-3 font-bold">Diagnóstico Situacional</td><td class="p-3">Relatório técnico com mapa de prioridades</td><td class="p-3">Mapeamento completo de riscos e lacunas</td></tr>
+                  <tr><td class="p-3 font-bold">Coaching para Lideranças</td><td class="p-3">Sessões periódicas individuais e em grupo</td><td class="p-3">Aumento da percepção e liderança preventiva</td></tr>
+                  <tr><td class="p-3 font-bold">Treinamentos Operacionais</td><td class="p-3">Oficinas práticas e DDS ambientais</td><td class="p-3">Percentual de equipes capacitadas</td></tr>
+                  <tr><td class="p-3 font-bold">Cultura ESG e Resíduos</td><td class="p-3">Campanhas internas e planos de ação</td><td class="p-3">Queda nos índices de desvios ambientais</td></tr>
+                  <tr><td class="p-3 font-bold">Suporte a Auditorias</td><td class="p-3">Simulados e relatórios de conformidade</td><td class="p-3">Redução de não conformidades em auditoria</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+
+      servico4: {
+        badge: 'CADERNO TÉCNICO DE SERVIÇOS • SERVIÇO 04',
+        title: 'Laboratório de Análise, Melhoramento e Desenvolvimento de Mudas',
+        subtitle: 'Biotecnologia, controle fitossanitário e ciência aplicada para elevar o padrão do viveiro florestal.',
+        html: `
+          <div class="p-5 rounded-2xl bg-teal-50 border border-teal-200 text-slate-800 space-y-2.5">
+            <h4 class="font-display font-bold text-base text-teal-900">1. Visão Geral do Serviço</h4>
+            <p>O laboratório é o núcleo científico da JM Florestal e Ambiental. Ele atua em integração direta com o viveiro clonal para antecipar problemas antes que se tornem visíveis a olho nu, otimizar formulações nutricionais e desenvolver protocolos que resultem em mudas mais sadias, uniformes e tolerantes ao estresse hídrico.</p>
+            <p>Em vez de depender apenas de correções reativas quando perdas já ocorreram, nosso laboratório estabelece uma rotina preventiva de análises físico-químicas, nutricionais e microbiológicas em todas as etapas críticas da produção — da água de irrigação e do substrato até o tecido foliar e radicular das mudas prontas para expedição.</p>
+            <p>Cada bateria de ensaios gera laudos técnicos claros e acionáveis, permitindo que a gestão florestal da Suzano S.A. tome decisões baseadas em evidências científicas e reduza o uso desnecessário de defensivos e fertilizantes químicos.</p>
+          </div>
+
+          <div class="space-y-3.5">
+            <h4 class="font-display font-bold text-base text-slate-900">2. Frentes Analíticas e Pesquisa Aplicada</h4>
+
+            <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+              <h5 class="font-bold text-teal-800">2.1 Fitossanidade e Diagnóstico Precoce</h5>
+              <p class="mt-1">Inspeção laboratorial para detecção rápida e precisa de fungos de solo, bactérias, vírus, nematoides e pragas que possam comprometer o enraizamento ou o desempenho da muda em campo.</p>
+              <ul class="mt-2 space-y-1 list-disc pl-5 text-slate-600">
+                <li><strong>Câmara Úmida e Isolamento:</strong> Identificação correta do agente causal para orientar apenas intervenções cirúrgicas e eficientes.</li>
+                <li><strong>Monitoramento de Água e Tubetes:</strong> Avaliação microbiológica periódica da água recirculada e da eficiência dos processos de desinfecção de bandejas e tubetes.</li>
+                <li><strong>Prevenção de Perdas:</strong> Contenção imediata de focos iniciais, protegendo lotes saudáveis e elevando a taxa de aproveitamento do viveiro.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+              <h5 class="font-bold text-teal-800">2.2 Análise de Substratos e Qualidade da Água</h5>
+              <p class="mt-1">O substrato e a água são a base física e química do desenvolvimento radicular. Avaliamos periodicamente cada lote de insumos adquiridos antes e durante seu uso.</p>
+              <ul class="mt-2 space-y-1 list-disc pl-5 text-slate-600">
+                <li><strong>Parâmetros Físicos:</strong> Densidade, porosidade total, espaço de aeração e capacidade de retenção de água disponível.</li>
+                <li><strong>Parâmetros Químicos:</strong> pH, condutividade elétrica (CE), teor de sais solúveis, alcalinidade e equilíbrio de macro e micronutrientes.</li>
+                <li><strong>Segurança de Fornecimento:</strong> Aprovação técnica prévia de novos lotes de substrato para evitar oscilações que comprometam o crescimento das mudas.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+              <h5 class="font-bold text-teal-800">2.3 Nutrição Foliar e Desenvolvimento de Protocolos</h5>
+              <p class="mt-1">Ensaios comparativos contínuos para identificar a curva nutricional ideal de cada clone comercial de eucalipto, especialmente em fases críticas como enraizamento e rustificação.</p>
+              <ul class="mt-2 space-y-1 list-disc pl-5 text-slate-600">
+                <li><strong>Testes de Fertilizantes:</strong> Avaliação de fertilizantes de liberação controlada, bioestimulantes e enraizadores em parcelas experimentais.</li>
+                <li><strong>Ajuste Fino de Fertirrigação:</strong> Recomendações técnicas diretas para o viveiro reduzir desperdícios e evitar tanto deficiências quanto fitotoxidez.</li>
+                <li><strong>Resiliência Climática:</strong> Desenvolvimento de protocolos de nutrição e endurecimento que melhoram a adaptação das mudas ao período seco em Mato Grosso do Sul.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+              <h5 class="font-bold text-teal-800">2.4 Controle Biométrico e Emissão de Laudos por Lote</h5>
+              <p class="mt-1">Amostragem estatística de lotes expedidos para verificar altura, diâmetro de colo, massa seca de parte aérea, massa seca de raízes e <strong>Índice de Qualidade de Dickson (IQD)</strong>, consolidando os resultados em laudos técnicos rastreáveis entregues junto com a documentação de embarque.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200">
+            <h4 class="font-display font-bold text-base text-slate-900">3. Biossegurança e Rastreabilidade Laboratorial</h4>
+            <p class="mt-1.5">Todas as rotinas seguem procedimentos operacionais padrão (POPs) documentados, calibração periódica de equipamentos de medição (pHmetros, condutivímetros, balanças analíticas e estufas) e controle rigoroso de descarte de reagentes e materiais biológicos conforme as normas sanitárias e ambientais vigentes.</p>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-base text-slate-900 mb-3">4. Indicadores de Desempenho e Valor Gerado</h4>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-forest-900 text-white">
+                  <tr>
+                    <th class="p-3">Indicador Técnico</th>
+                    <th class="p-3">Finalidade Analítica</th>
+                    <th class="p-3">Ganho para o Viveiro e Campo</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="p-3 font-bold">Índice de Sanidade (%)</td><td class="p-3">Ausência de patógenos radiculares e foliares</td><td class="p-3">Menos perdas no viveiro e menor uso de defensivos</td></tr>
+                  <tr><td class="p-3 font-bold">IQD (Qualidade de Muda)</td><td class="p-3">Equilíbrio entre parte aérea e sistema radicular</td><td class="p-3">Maior sobrevivência pós-plantio em campo</td></tr>
+                  <tr><td class="p-3 font-bold">Estabilidade de CE e pH</td><td class="p-3">Monitoramento da solução nutritiva e substrato</td><td class="p-3">Crescimento uniforme e sem deficiências</td></tr>
+                  <tr><td class="p-3 font-bold">Tempo de Resposta (SLA)</td><td class="p-3">Agilidade na emissão de diagnósticos e laudos</td><td class="p-3">Ação preventiva antes de perdas em escala</td></tr>
+                  <tr><td class="p-3 font-bold">Taxa de Aprovação de Lote</td><td class="p-3">Conformidade final com o padrão especificado</td><td class="p-3">Segurança técnica em cada entrega à Suzano</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    // Inicializar ícones Lucide
+    lucide.createIcons();
+
+    // Menu Mobile Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Fechar menu mobile ao clicar em um link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Função de Notificação Toast (Sem usar alert)
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success'
+        ? 'bg-forest-900 border-lime-400 text-white'
+        : 'bg-cyan-950 border-cyan-400 text-white';
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-2xl text-xs sm:text-sm font-semibold transform transition-all duration-300 translate-y-2 opacity-0 ${bgClass}`;
+      toast.innerHTML = `
+        <span class="w-2.5 h-2.5 rounded-full bg-lime-400 shrink-0"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    // Copiar E-mail Corporativo
+    function copyEmail() {
+      const email = 'contato@jmflorestalambiental.com.br';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('E-mail copiado: contato@jmflorestalambiental.com.br');
+    }
+
+    // Envio do Formulário de Contato
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      showToast('Solicitação registrada! Nossa equipe técnica em Ribas do Rio Pardo retornará em breve.');
+      event.target.reset();
+    }
+
+    // Controle do Modal dos Cadernos Técnicos
+    function openCadernoModal(serviceKey) {
+      const data = cadernosData[serviceKey];
+      if (!data) return;
+
+      document.getElementById('modal-badge').textContent = data.badge;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-body').innerHTML = `
+        <p class="text-sm sm:text-base font-medium text-slate-600">${data.subtitle}</p>
+        ${data.html}
+      `;
+
+      // Atualizar estilo das abas
+      ['servico1', 'servico2', 'servico3', 'servico4'].forEach(key => {
+        const tab = document.getElementById(`tab-${key}`);
+        if (key === serviceKey) {
+          tab.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-forest-900 text-lime-300 shadow-sm transition-all';
+        } else {
+          tab.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-white text-slate-600 hover:bg-slate-200 transition-all';
+        }
+      });
+
+      const modal = document.getElementById('caderno-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('modal-body').scrollTop = 0;
+    }
+
+    function closeCadernoModal() {
+      const modal = document.getElementById('caderno-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Controle do Modal de Código-Fonte HTML
+    function openSourceCodeModal() {
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      document.getElementById('html-source-textarea').value = fullHtml;
+      const modal = document.getElementById('source-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSourceCodeModal() {
+      const modal = document.getElementById('source-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyFullHtml() {
+      const textarea = document.getElementById('html-source-textarea');
+      textarea.select();
+      document.execCommand('copy');
+      showToast('Código HTML completo copiado para a área de transferência!');
+    }
+
+    // Fechar modais ao clicar fora ou pressionar ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCadernoModal();
+        closeSourceCodeModal();
+      }
+    });
+  </script>
+</body>
+</html>
+```[cite: 1]
